@@ -337,8 +337,8 @@ const contactLinks = [
   },
   {
     label: 'LinkedIn',
-    value: 'eya-nemer-026275226',
-    href: 'https://www.linkedin.com/in/eya-nemer-026275226',
+    value: 'eya-nemer',
+    href: 'https://www.linkedin.com/in/eya-nemer',
     icon: Linkedin,
     external: true,
   },
@@ -656,7 +656,7 @@ function App() {
   "contact": {
     "email": "eyanemer2@gmail.com",
     "whatsapp": "+216 55 641 245",
-    "linkedin": "eya-nemer-026275226"
+    "linkedin": "eya-nemer"
   }
 }`,
     stack: `export interface EngineerProfile {
@@ -931,7 +931,7 @@ function App() {
             <div className="hero-socials reveal">
               <a
                 aria-label="LinkedIn"
-                href="https://www.linkedin.com/in/eya-nemer-026275226"
+                href="https://www.linkedin.com/in/eya-nemer"
                 rel="noreferrer"
                 target="_blank"
               >
@@ -1415,7 +1415,7 @@ function App() {
             <div className="footer-socials">
               <a
                 aria-label="LinkedIn"
-                href="https://www.linkedin.com/in/eya-nemer-026275226"
+                href="https://www.linkedin.com/in/eya-nemer"
                 rel="noreferrer"
                 target="_blank"
               >
