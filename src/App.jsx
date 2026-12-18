@@ -42,6 +42,197 @@ import './App.css'
 
 const baseUrl = import.meta.env.BASE_URL
 
+const translations = {
+  fr: {},
+  en: {
+    'À propos': 'About',
+    'Compétences': 'Skills',
+    'Expériences': 'Experience',
+    'Projets': 'Projects',
+    'Formations': 'Education',
+    'Contact': 'Contact',
+    'Fermer le menu': 'Close menu',
+    'Ouvrir le menu': 'Open menu',
+    'Portfolio · 2026': 'Portfolio · 2026',
+    'Bienvenue dans mon univers': 'Discover my professional portfolio',
+    'Développeuse Full Stack et ingénieure IoT, je crée des applications modernes et des solutions connectées. Découvrez mon parcours et mes réalisations.':
+      'Full Stack developer and IoT engineer, I create modern applications and connected solutions. Discover my background and work.',
+    'À la recherche de nouvelles opportunités': 'Looking for new opportunities',
+    'Développeuse Full Stack': 'Full Stack Developer',
+    'Ingénieure IoT': 'IoT Engineer',
+    'Développeuse Full Stack et ingénieure IoT, titulaire d’un master professionnel en développement des services IoT. Je conçois des applications web et mobiles, des systèmes connectés et des solutions d’intelligence artificielle.':
+      'Full Stack developer and IoT engineer with a professional master’s degree in IoT services development. I design web and mobile applications, connected systems and artificial intelligence solutions.',
+    'Master professionnel en services IoT · Licence en systèmes informatiques': 'Professional Master in IoT services · Bachelor in computer systems',
+    'Double spécialisation : Full Stack & IoT': 'Dual specialization: Full Stack & IoT',
+    'Découvrir mes projets': 'Explore my projects',
+    'Me contacter': 'Contact me',
+    'Télécharger mon CV': 'Download my CV',
+    'Découvrir': 'Explore',
+    'Aperçu développeur': 'Developer preview',
+    'Copié !': 'Copied!',
+    'Copier': 'Copy',
+    'Copier dans le presse-papier': 'Copy to clipboard',
+    '01 // À propos': '01 // About',
+    'Profil et ambition': 'Profile and ambition',
+    'Projets réalisés': 'Completed projects',
+    'Stages professionnels': 'Professional internships',
+    'Technologies maîtrisées': 'Mastered technologies',
+    'Je suis': 'I am',
+    'Tunis, Tunisie': 'Tunis, Tunisia',
+    'Master professionnel en développement des services IoT': 'Professional Master in IoT services development',
+    '02 // Compétences': '02 // Skills',
+    'Stack technique et savoir-faire': 'Technical stack and expertise',
+    '03 // Expériences': '03 // Experience',
+    'Parcours professionnel et stages': 'Professional background and internships',
+    'Quatre stages en développement Full Stack, en systèmes IoT connectés et en conception d’applications web.':
+      'Four internships in Full Stack development, connected IoT systems and web application design.',
+    '04 // Projets': '04 // Projects',
+    'Systèmes IoT connectés, plateformes web Full Stack et solutions d’intelligence artificielle réalisés au cours de mon parcours.':
+      'Connected IoT systems, Full Stack web platforms and artificial intelligence solutions completed throughout my journey.',
+    '05 // Formations': '05 // Education',
+    'Parcours académique': 'Academic background',
+    'Diplôme obtenu': 'Degree obtained',
+    '06 // Contact': '06 // Contact',
+    'Contactez-moi': 'Contact me',
+    'Je recherche des opportunités en développement Full Stack, en IoT et dans les projets numériques. N’hésitez pas à me contacter.':
+      'I am looking for opportunities in Full Stack development, IoT and digital projects. Feel free to contact me.',
+    'Localisation': 'Location',
+    'Message envoyé avec succès !': 'Message sent successfully!',
+    'Nom complet': 'Full name',
+    'Votre nom et prénom': 'Your first and last name',
+    'Adresse Email': 'Email address',
+    'votre.email@domaine.com': 'your.email@domain.com',
+    'Sujet du message': 'Message subject',
+    'Proposition d’emploi, stage ou projet': 'Job opportunity, internship or project',
+    'Votre Message': 'Your message',
+    'Décrivez votre projet ou votre besoin...': 'Describe your project or need...',
+    'Envoi en cours...': 'Sending...',
+    'Message Envoyé !': 'Message sent!',
+    'Envoyer le message': 'Send message',
+    'Portfolio conçu et développé par': 'Portfolio designed and developed by',
+    'Retour en haut': 'Back to top',
+    'Aperçu agrandi du projet': 'Expanded project preview',
+    'Fermer': 'Close',
+    'Image précédente': 'Previous image',
+    'Image suivante': 'Next image',
+    'Aperçu détaillé': 'Detailed preview',
+    'Cliquer pour afficher l’aperçu détaillé': 'Click to view detailed preview',
+    'Vue': 'View',
+    'Projet réalisé :': 'Completed project:',
+    'Front-end': 'Front-end',
+    'Back-end & API': 'Back-end & API',
+    'Bases de données': 'Databases',
+    'Mobile': 'Mobile',
+    'Outils et méthodes': 'Tools and methods',
+    'IoT & IA': 'IoT & AI',
+    'Responsive Design': 'Responsive Design',
+    'Stage de fin d’études (PFE)': 'Final-year internship (graduation project)',
+    'Master': 'Master',
+    'Perfectionnement': 'Advanced internship',
+    'Stage de fin d’études (licence)': 'Final-year internship (Bachelor)',
+    'Licence ISI': 'Bachelor in ISI',
+    'Perfectionnement web': 'Web development internship',
+    'Système de parking intelligent connecté (CityParking)': 'Connected smart parking system (CityParking)',
+    'Poubelle intelligente connectée et tri automatisé': 'Connected smart bin and automated sorting',
+    'Plateforme web SUPADATA — cartes de visite numériques': 'SUPADATA web platform — digital business cards',
+    'Site e-commerce dynamique et adaptatif': 'Dynamic and responsive e-commerce website',
+    'Solution de supervision en temps réel et de gestion automatisée des places de parking à l’aide d’objets IoT, d’une application mobile et d’un tableau de bord web.':
+      'Real-time monitoring and automated parking-space management solution using IoT devices, a mobile application and a web dashboard.',
+    'Conception d’une architecture IoT reposant sur des microcontrôleurs ESP32, des modules RFID et le protocole MQTT':
+      'Designed an IoT architecture based on ESP32 microcontrollers, RFID modules and the MQTT protocol',
+    'Développement d’une application Flutter pour consulter et réserver les places, avec guidage des utilisateurs':
+      'Developed a Flutter application to view and reserve spaces with user guidance',
+    'Création d’un tableau de bord web avec la stack MERN pour gérer les abonnements, les utilisateurs et les statistiques en temps réel':
+      'Built a web dashboard with the MERN stack to manage subscriptions, users and real-time statistics',
+    'Mise en place d’une communication bidirectionnelle en temps réel entre le système embarqué et le serveur web':
+      'Implemented bidirectional real-time communication between the embedded system and the web server',
+    'Conception et développement d’un prototype de tri sélectif avec détection de présence, classification automatique et tableau de bord de supervision.':
+      'Designed and developed a selective sorting prototype with presence detection, automatic classification and a monitoring dashboard.',
+    'Détection de présence et analyse par capteurs à ultrasons et d’humidité pour distinguer les déchets humides et secs':
+      'Implemented presence detection and ultrasonic/humidity sensor analysis to distinguish wet and dry waste',
+    'Pilotage du mécanisme de tri par servomoteur, programmé en C++ sur un microcontrôleur ESP32':
+      'Controlled the sorting mechanism with a servo motor programmed in C++ on an ESP32 microcontroller',
+    'Développement d’un tableau de bord web pour visualiser le niveau de remplissage et les alertes de maintenance':
+      'Developed a web dashboard to visualize fill levels and maintenance alerts',
+    'Connexion du prototype au serveur web à l’aide d’une API REST et d’une liaison série':
+      'Connected the prototype to the web server through a REST API and serial communication',
+    'Développement d’une plateforme SaaS de création, de personnalisation et de partage de cartes de visite numériques.':
+      'Developed a SaaS platform for creating, customizing and sharing digital business cards.',
+    'Analyse des besoins, modélisation de la base de données relationnelle et conception de l’architecture web':
+      'Analyzed requirements, modeled the relational database and designed the web architecture',
+    'Développement du back-end et des API avec Laravel et PHP, avec gestion sécurisée des profils':
+      'Developed the back-end and APIs with Laravel and PHP with secure profile management',
+    'Conception d’interfaces web adaptatives et intuitives intégrant des QR codes et des liens NFC':
+      'Designed responsive and intuitive web interfaces integrating QR codes and NFC links',
+    'Tests de performance et mise en place des fonctions d’administration des utilisateurs et des abonnements':
+      'Performed performance tests and implemented user and subscription administration features',
+    'Conception et optimisation d’un site e-commerce avec catalogue dynamique, panier d’achat et panneau d’administration.':
+      'Designed and optimized an e-commerce website with a dynamic catalog, shopping cart and administration panel.',
+    'Développement du catalogue, du filtrage par catégorie, du panier et de la gestion des commandes':
+      'Developed the catalog, category filtering, shopping cart and order management',
+    'Adaptation de l’interface aux mobiles, aux tablettes et aux ordinateurs':
+      'Adapted the interface for mobile phones, tablets and desktop computers',
+    'Optimisation du temps de chargement, du référencement technique et de la base de données MySQL':
+      'Optimized loading time, technical SEO and the MySQL database',
+    'Mise en place d’un espace d’administration pour gérer les stocks et suivre les ventes':
+      'Built an administration area to manage inventory and track sales',
+    'IRRIGATION CONNECTÉE & DÉTECTION FOLIAIRE TENSORFLOW': 'CONNECTED IRRIGATION & TENSORFLOW FOLIAGE DETECTION',
+    'TABLEAU DE BORD DE SUIVI DE FABRICATION EN TEMPS RÉEL': 'REAL-TIME MANUFACTURING TRACKING DASHBOARD',
+    'ASSISTANT AGRICOLE INTELLIGENT RAG': 'RAG-BASED INTELLIGENT AGRICULTURE ASSISTANT',
+    'SITE VITRINE & PRÉSENTATION DE L’AGENCE': 'SHOWCASE WEBSITE & AGENCY PRESENTATION',
+    'BOUTIQUE BEAUTÉ · SOIN · BIEN-ÊTRE': 'BEAUTY · CARE · WELLNESS SHOP',
+    'IA & Cloud': 'AI & Cloud',
+    'IA & Data': 'AI & Data',
+    'E-commerce': 'E-commerce',
+    'PROJET IA & IoT': 'AI & IoT PROJECT',
+    'APPLICATION INDUSTRIELLE WEB': 'INDUSTRIAL WEB APPLICATION',
+    'PROJET IA': 'AI PROJECT',
+    'SITE WEB VITRINE': 'SHOWCASE WEBSITE',
+    'SITE E-COMMERCE': 'E-COMMERCE WEBSITE',
+    'Système d’irrigation connecté qui associe capteurs et intelligence artificielle pour surveiller les cultures et détecter les maladies foliaires.':
+      'A connected irrigation system combining sensors and artificial intelligence to monitor crops and detect leaf diseases.',
+    'Application de suivi industriel centralisant les données de production, les équipements et les indicateurs clés dans un tableau de bord.':
+      'An industrial monitoring application centralizing production data, equipment and key indicators in a dashboard.',
+    'Assistant agricole basé sur le RAG, qui aide les agriculteurs à trouver des réponses dans une base de connaissances spécialisée en agriculture.':
+      'A RAG-based agricultural assistant that helps farmers find answers in a specialized agricultural knowledge base.',
+    'Site vitrine présentant l’identité, les services et l’univers visuel de l’agence EN Digital Studio.':
+      'Showcase website presenting the identity, services and visual universe of EN Digital Studio.',
+    'Boutique en ligne de parapharmacie dédiée à la beauté, au soin et au bien-être, avec une mise en avant des produits, des marques et des promotions.':
+      'An online parapharmacy store dedicated to beauty, care and wellness, highlighting products, brands and promotions.',
+    'Master professionnel en Développement des Services IoT': 'Professional Master in IoT Services Development',
+    'Licence en Ingénierie des Systèmes Informatiques (ISI)': 'Bachelor in Computer Systems Engineering (ISI)',
+    'Baccalauréat en sciences expérimentales': 'Baccalaureate in Experimental Sciences',
+    'ISET de Mahdia – Institut Supérieur des Études Technologiques': 'ISET Mahdia – Higher Institute of Technological Studies',
+    'ISSAT de Kairouan – Institut Supérieur des Sciences Appliquées': 'ISSAT Kairouan – Higher Institute of Applied Sciences',
+    'Lycée Cité El Bosten': 'Cité El Bosten High School',
+    'Kélibia, Nabeul, Tunisie': 'Kelibia, Nabeul, Tunisia',
+    'Mahdia, Tunisie': 'Mahdia, Tunisia',
+    'Kairouan, Tunisie': 'Kairouan, Tunisia',
+    'SmartPlant IA': 'SmartPlant AI',
+    'Mini système MES': 'Mini MES System',
+    'IntelliFarm AI': 'IntelliFarm AI',
+    'Site vitrine EN Digital Studio': 'EN Digital Studio Showcase Website',
+    'Site de parapharmacie': 'Parapharmacy Website',
+    'IoT ESP32 + Vision par Ordinateur TensorFlow': 'ESP32 IoT + TensorFlow Computer Vision',
+    'Stack MERN pour le suivi industriel + Recharts': 'MERN stack for industrial tracking + Recharts',
+    'Python + Streamlit + RAG + Gemini + FAISS': 'Python + Streamlit + RAG + Gemini + FAISS',
+    'Site vitrine adaptatif': 'Responsive showcase website',
+    'React.js + Supabase + PostgreSQL': 'React.js + Supabase + PostgreSQL',
+    'CityParking — écran de connexion de l’application Flutter': 'CityParking — Flutter application login screen',
+    'CityParking — carte des places et réservations': 'CityParking — parking map and reservations',
+    'CityParking — aperçu du projet de fin d’études': 'CityParking — final-year project overview',
+    'SmartBin — accueil et présentation du projet IoT': 'SmartBin — IoT project introduction',
+    'SmartBin — suivi du remplissage et du tri en temps réel': 'SmartBin — real-time fill and sorting monitoring',
+    'SUPADATA — accueil et cartes de visite numériques': 'SUPADATA — home page and digital business cards',
+    'SUPADATA — connexion et gestion des comptes utilisateurs': 'SUPADATA — login and user account management',
+    'SmartPlant IA — paramètres environnementaux en temps réel': 'SmartPlant AI — real-time environmental parameters',
+    'SmartPlant IA — configuration de l’irrigation et historique': 'SmartPlant AI — irrigation configuration and history',
+    'Système MES — suivi et exécution de la production industrielle': 'MES system — industrial production tracking and execution',
+    'IntelliFarm AI — interface de l’assistant agricole': 'IntelliFarm AI — agricultural assistant interface',
+    'Site de parapharmacie — page d’accueil beauté, soin et bien-être': 'Parapharmacy website — beauty, care and wellness home page',
+  },
+}
+
 const navItems = [
   { label: 'À propos', id: 'about' },
   { label: 'Compétences', id: 'skills' },
@@ -351,7 +542,7 @@ const contactLinks = [
   },
 ]
 
-function StageMediaSlider({ images, title, onOpenLightbox }) {
+function StageMediaSlider({ images, title, onOpenLightbox, t }) {
   if (!images || images.length === 0) return null
 
   return (
@@ -361,11 +552,11 @@ function StageMediaSlider({ images, title, onOpenLightbox }) {
           className="stage-thumb"
           key={idx}
           onClick={() => onOpenLightbox(images, idx, title)}
-          title={img.caption || title}
+          title={t(img.caption) || title}
           type="button"
         >
           <img
-            alt={img.caption || title}
+            alt={t(img.caption) || title}
             loading="lazy"
             src={img.src}
           />
@@ -378,7 +569,7 @@ function StageMediaSlider({ images, title, onOpenLightbox }) {
   )
 }
 
-function ProjectCard({ project, index, onOpenLightbox }) {
+function ProjectCard({ project, index, onOpenLightbox, t }) {
   const [currentIdx, setCurrentIdx] = useState(0)
   const images = project.images || []
   const hasImages = images.length > 0
@@ -428,7 +619,7 @@ function ProjectCard({ project, index, onOpenLightbox }) {
       {/* 01 // CATEGORY ROW (Exact match to screenshot) */}
       <div className="pro-card-header">
         <span className="pro-card-num">{String(index + 1).padStart(2, '0')}</span>
-        <span className="pro-card-badge">{project.categoryBadge || project.category}</span>
+        <span className="pro-card-badge">{t(project.categoryBadge || project.category)}</span>
       </div>
 
       {/* MEDIA PREVIEW BOX (ONLY WHEN PROJECT HAS IMAGES) */}
@@ -444,7 +635,7 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             onClick={() => onOpenLightbox(images, currentIdx, project.title)}
             role="button"
             tabIndex={0}
-            title="Cliquer pour afficher l'aperçu détaillé"
+            title={t('Cliquer pour afficher l’aperçu détaillé')}
           >
             <div
               className="pro-slider-track"
@@ -465,7 +656,7 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             {/* Hover overlay with centered "Aperçu détaillé ↗" button (exact match to screenshot card 01) */}
             <div className="pro-media-overlay">
               <span className="pro-detail-pill">
-                <span>Aperçu détaillé</span>
+                <span>{t('Aperçu détaillé')}</span>
                 <ArrowUpRight size={15} />
               </span>
               {hasMultiple && (
@@ -479,19 +670,18 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             {hasMultiple && (
               <>
                 <button
-                  aria-label="Image précédente"
+                  aria-label={t('Image précédente')}
                   className="pro-slider-arrow prev"
                   onClick={handlePrev}
-                  title="Image précédente"
+                  title={t('Image précédente')}
                   type="button"
                 >
                   <ChevronLeft size={16} />
                 </button>
                 <button
-                  aria-label="Image suivante"
+                  aria-label={t('Image suivante')}
                   className="pro-slider-arrow next"
                   onClick={handleNext}
-                  title="Image suivante"
                   type="button"
                 >
                   <ChevronRight size={16} />
@@ -499,7 +689,7 @@ function ProjectCard({ project, index, onOpenLightbox }) {
                 <div className="pro-slider-dots">
                   {images.map((_, idx) => (
                     <button
-                      aria-label={`Vue ${idx + 1}`}
+                      aria-label={`${t('Vue')} ${idx + 1}`}
                       className={`pro-dot ${idx === currentIdx ? 'active' : ''}`}
                       key={idx}
                       onClick={(e) => handleDotClick(e, idx)}
@@ -515,9 +705,9 @@ function ProjectCard({ project, index, onOpenLightbox }) {
 
       {/* CARD BODY: TITLE & SUBTITLE */}
       <div className="pro-card-body">
-        <h3 className="pro-card-title">{project.title}</h3>
-        <p className="pro-card-subtitle">{project.subtitle}</p>
-        <p className="pro-card-desc">{project.description}</p>
+        <h3 className="pro-card-title">{t(project.title)}</h3>
+        <p className="pro-card-subtitle">{t(project.subtitle)}</p>
+        <p className="pro-card-desc">{t(project.description)}</p>
       </div>
 
       {/* TECH TAGS */}
@@ -537,7 +727,7 @@ function ProjectCard({ project, index, onOpenLightbox }) {
             onClick={() => onOpenLightbox(images, currentIdx, project.title)}
             type="button"
           >
-            <span>Aperçu détaillé</span>
+            <span>{t('Aperçu détaillé')}</span>
             <ArrowUpRight size={14} />
           </button>
         </div>
@@ -547,6 +737,9 @@ function ProjectCard({ project, index, onOpenLightbox }) {
 }
 
 function App() {
+  const [language, setLanguage] = useState(() => localStorage.getItem('portfolio-language') || 'fr')
+  const [hasEntered, setHasEntered] = useState(false)
+  const [isIntroLeaving, setIsIntroLeaving] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
   const [typedText, setTypedText] = useState('')
@@ -574,6 +767,25 @@ function App() {
     currentIndex: 0,
     title: '',
   })
+
+  const t = (value) => language === 'en' ? (translations.en[value] || value) : value
+
+  useEffect(() => {
+    localStorage.setItem('portfolio-language', language)
+    document.documentElement.lang = language
+  }, [language])
+
+  useEffect(() => {
+    if (hasEntered) return
+
+    const fadeTimeout = window.setTimeout(() => setIsIntroLeaving(true), 1600)
+    const enterTimeout = window.setTimeout(() => setHasEntered(true), 2000)
+
+    return () => {
+      window.clearTimeout(fadeTimeout)
+      window.clearTimeout(enterTimeout)
+    }
+  }, [hasEntered])
 
   const openLightbox = (images, index = 0, title = '') => {
     if (!images || images.length === 0) return
@@ -670,9 +882,50 @@ function App() {
 }`
   }
 
-  const activeSnippet = rawSnippets[codeTab] || rawSnippets.profile
+  const rawSnippetsEn = {
+    profile: `const profile = {
+  name: "Eya Nemer",
+  role: "Full Stack & IoT Developer",
+  location: "Tunis, Tunisia",
+  focus: "Full Stack, IoT and AI",
+  degrees: [
+    "Professional Master in IoT services (ISET Mahdia)",
+    "Bachelor in computer systems engineering (ISSAT Kairouan)"
+  ],
+  stack: {
+    web: ["React.js", "Node.js", "Express.js", "Laravel", "MongoDB"],
+    iot: ["ESP32", "Arduino", "C/C++", "MQTT", "Sensors"],
+    ai: ["Machine Learning", "RAG", "Embeddings", "Apache Spark", "Hadoop"]
+  }
+};`,
+    recruiter: `{
+  "candidate": "Eya Nemer",
+  "target_roles": ["Full Stack Developer", "IoT & Embedded Engineer"],
+  "availability": "🟢 Open to opportunities",
+  "languages": ["Arabic (Native)", "French (Fluent)", "English (B2)"],
+  "key_assets": [
+    "IoT, web development and Full Stack application skills",
+    "Real-time MERN dashboard development",
+    "Rigorous, autonomous and eager to learn"
+  ]
+}`,
+    stack: `export interface EngineerProfile {
+  name: "Eya Nemer";
+  specialization: "Full Stack & IoT";
+  frontend: ["React.js", "Tailwind CSS", "Bootstrap", "Flutter", "Dart"];
+  backend: ["Node.js", "Express.js", "Laravel", "ASP.NET", "REST API"];
+  embedded: ["ESP32", "Arduino", "MQTT", "Sensors", "C/C++"];
+  databases: ["MongoDB", "MySQL", "SQL Server"];
+  ai: ["Machine Learning", "RAG", "Embeddings", "Apache Spark", "Hadoop"];
+}`
+  }
+
+  const localizedSnippets = language === 'en' ? rawSnippetsEn : rawSnippets
+  const activeSnippet = localizedSnippets[codeTab] || localizedSnippets.profile
 
   useEffect(() => {
+    if (!hasEntered) return
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTypedCode(activeSnippet)
       return
@@ -690,17 +943,19 @@ function App() {
     }, 12)
 
     return () => window.clearInterval(interval)
-  }, [activeSnippet])
+  }, [activeSnippet, hasEntered])
 
   const handleCopyCode = () => {
-    const textToCopy = rawSnippets[codeTab] || rawSnippets.profile
+    const textToCopy = localizedSnippets[codeTab] || localizedSnippets.profile
     navigator.clipboard.writeText(textToCopy)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
   useEffect(() => {
-    const currentRole = roles[roleIndex]
+    if (!hasEntered) return
+
+    const currentRole = t(roles[roleIndex])
     const timeout = window.setTimeout(
       () => {
         if (!isDeleting) {
@@ -722,9 +977,11 @@ function App() {
     )
 
     return () => window.clearTimeout(timeout)
-  }, [isDeleting, roleIndex, typedText])
+  }, [hasEntered, isDeleting, roleIndex, typedText, language])
 
   useEffect(() => {
+    if (!hasEntered) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -772,7 +1029,7 @@ function App() {
       revealObserver.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [hasEntered])
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -790,7 +1047,9 @@ function App() {
 
     const name = formData.name
     const email = formData.email
-    const subject = formData.subject || 'Opportunité professionnelle - Eya Nemer'
+    const subject = formData.subject || (language === 'en'
+      ? 'Professional opportunity - Eya Nemer'
+      : 'Opportunité professionnelle - Eya Nemer')
     const message = formData.message
 
     try {
@@ -817,7 +1076,7 @@ function App() {
         // Direct fallback mailto
         window.location.href = `mailto:eyanemer2@gmail.com?subject=${encodeURIComponent(
           subject,
-        )}&body=${encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`
+        )}&body=${encodeURIComponent(`${language === 'en' ? 'Name' : 'Nom'}: ${name}\nEmail: ${email}\n\n${language === 'en' ? 'Message' : 'Message'}:\n${message}`)}`
         setSubmittedName(name)
         setFormSubmitted(true)
         setFormData({ name: '', email: '', subject: '', message: '' })
@@ -825,13 +1084,28 @@ function App() {
     } catch {
       window.location.href = `mailto:eyanemer2@gmail.com?subject=${encodeURIComponent(
         subject,
-      )}&body=${encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`
+      )}&body=${encodeURIComponent(`${language === 'en' ? 'Name' : 'Nom'}: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`
       setSubmittedName(name)
       setFormSubmitted(true)
       setFormData({ name: '', email: '', subject: '', message: '' })
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  if (!hasEntered) {
+    return (
+      <main className={`portfolio-intro-screen ${isIntroLeaving ? 'is-leaving' : ''}`}>
+        <div className="portfolio-intro-content">
+          <span className="portfolio-intro-mark">&lt;/&gt;</span>
+          <p className="portfolio-intro-kicker">{t('Portfolio · 2026')}</p>
+          <h1>{language === 'en' ? t('Bienvenue dans mon univers') : 'Découvrez mon parcours professionnel'}</h1>
+          <p className="portfolio-intro-description">
+            {t('Développeuse Full Stack et ingénieure IoT, je crée des applications modernes et des solutions connectées. Découvrez mon parcours et mes réalisations.')}
+          </p>
+        </div>
+      </main>
+    )
   }
 
   return (
@@ -852,17 +1126,29 @@ function App() {
                 onClick={() => scrollToSection(item.id)}
                 type="button"
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
             <a className="nav-cta" href="#contact" onClick={() => scrollToSection('contact')}>
-              Contact
+              {t('Contact')}
             </a>
           </div>
 
           <button
+            aria-label={language === 'fr' ? 'Passer en anglais' : 'Switch to French'}
+            className="language-toggle"
+            onClick={() => setLanguage((current) => current === 'fr' ? 'en' : 'fr')}
+            type="button"
+            title={language === 'fr' ? 'English' : 'Français'}
+          >
+            <span className={language === 'fr' ? 'active' : ''}>FR</span>
+            <span className="language-separator">/</span>
+            <span className={language === 'en' ? 'active' : ''}>EN</span>
+          </button>
+
+          <button
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={menuOpen ? t('Fermer le menu') : t('Ouvrir le menu')}
             className={`hamburger ${menuOpen ? 'open' : ''}`}
             onClick={() => setMenuOpen((value) => !value)}
             type="button"
@@ -884,7 +1170,7 @@ function App() {
           <div className="hero-content">
             <div className="hero-badge reveal">
               <span className="badge-dot" />
-              <span>À la recherche de nouvelles opportunités</span>
+              <span>{t('À la recherche de nouvelles opportunités')}</span>
             </div>
 
             <h1 className="hero-name reveal">
@@ -899,32 +1185,32 @@ function App() {
             </div>
 
             <p className="hero-desc reveal">
-              Ingénieure IoT et développeuse Full Stack, titulaire d’un master professionnel en développement des services IoT. Je conçois des applications web et mobiles, des systèmes connectés et des solutions d’intelligence artificielle.
+              {t('Développeuse Full Stack et ingénieure IoT, titulaire d’un master professionnel en développement des services IoT. Je conçois des applications web et mobiles, des systèmes connectés et des solutions d’intelligence artificielle.')}
             </p>
 
             <div className="hero-recruiter-highlights reveal">
               <div className="highlight-pill">
                 <GraduationCap size={16} />
-                <span>Master professionnel en services IoT · Licence en systèmes informatiques</span>
+                <span>{t('Master professionnel en services IoT · Licence en systèmes informatiques')}</span>
               </div>
               <div className="highlight-pill">
                 <Cpu size={16} />
-                <span>Double spécialisation : Full Stack & IoT</span>
+                <span>{t('Double spécialisation : Full Stack & IoT')}</span>
               </div>
             </div>
 
             <div className="hero-actions reveal">
               <button className="btn btn-primary" onClick={() => scrollToSection('projects')} type="button">
                 <Code2 size={18} />
-                Découvrir mes projets
+                {t('Découvrir mes projets')}
               </button>
               <button className="btn btn-outline" onClick={() => scrollToSection('contact')} type="button">
                 <Send size={18} />
-                Me contacter
+                {t('Me contacter')}
               </button>
               <a className="btn btn-soft" download href={`${baseUrl}EyaNemer CV.pdf`}>
                 <Download size={18} />
-                Télécharger mon CV
+                {t('Télécharger mon CV')}
               </a>
             </div>
 
@@ -949,7 +1235,7 @@ function App() {
             </div>
           </div>
 
-          <div className="developer-card reveal" aria-label="Aperçu développeur">
+          <div className="developer-card reveal" aria-label={t('Aperçu développeur')}>
             <div className="code-window">
               <div className="window-header">
                 <div className="window-dots">
@@ -987,18 +1273,18 @@ function App() {
                   aria-label="Copier le code"
                   className="copy-btn"
                   onClick={handleCopyCode}
-                  title="Copier dans le presse-papier"
+                  title={t('Copier dans le presse-papier')}
                   type="button"
                 >
                   {copied ? (
                     <>
                       <Check size={14} className="copied-icon" />
-                      <span>Copié !</span>
+                      <span>{t('Copié !')}</span>
                     </>
                   ) : (
                     <>
                       <Copy size={14} />
-                      <span>Copier</span>
+                      <span>{t('Copier')}</span>
                     </>
                   )}
                 </button>
@@ -1036,7 +1322,7 @@ function App() {
           </div>
 
           <button className="hero-scroll-hint" onClick={() => scrollToSection('about')} type="button">
-            <span>Découvrir</span>
+            <span>{t('Découvrir')}</span>
             <div className="scroll-line" />
           </button>
         </section>
@@ -1045,8 +1331,8 @@ function App() {
         <section className="about section" id="about">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">01 // À propos</span>
-              <h2 className="section-title">Profil et ambition</h2>
+              <span className="section-tag">{t('01 // À propos')}</span>
+              <h2 className="section-title">{t('Profil et ambition')}</h2>
             </div>
 
             <div className="about-grid">
@@ -1061,7 +1347,7 @@ function App() {
                   {stats.map((stat) => (
                     <div className="stat-card" key={stat.label}>
                       <span className="stat-num">{stat.value}</span>
-                      <span className="stat-label">{stat.label}</span>
+                      <span className="stat-label">{t(stat.label)}</span>
                     </div>
                   ))}
                 </div>
@@ -1069,33 +1355,39 @@ function App() {
 
               <div className="about-text reveal">
                 <p>
-                  Je suis <strong>Eya Nemer</strong>, développeuse <strong>Full Stack</strong> titulaire
-                  d’une Licence en Systèmes Informatiques (ISSAT Kairouan) et d'un Master professionnel en Développement des Services IoT (ISET Mahdia).
+                  {language === 'en' ? (
+                    <>I am <strong>Eya Nemer</strong>, a <strong>Full Stack</strong> developer with a Bachelor&apos;s degree in Computer Systems (ISSAT Kairouan) and a Professional Master&apos;s degree in IoT Services Development (ISET Mahdia).</>
+                  ) : (
+                    <>Je suis <strong>Eya Nemer</strong>, développeuse <strong>Full Stack</strong> titulaire d’une Licence en Systèmes Informatiques (ISSAT Kairouan) et d’un Master professionnel en Développement des Services IoT (ISET Mahdia).</>
+                  )}
                 </p>
                 <p>
-                  Mon expertise s’étend de la conception d’applications web dynamiques (<strong>React, Node.js, Express, Laravel, PHP</strong>)
-                  au développement de systèmes IoT intelligents (<strong>ESP32, Arduino, MQTT, capteurs embarqués</strong>)
-                  et à l’intégration d’outils d’IA (<strong>RAG, Embeddings, Machine Learning</strong>).
+                  {language === 'en' ? (
+                    <>My expertise covers dynamic web application design (<strong>React, Node.js, Express, Laravel, PHP</strong>), intelligent IoT systems (<strong>ESP32, Arduino, MQTT, embedded sensors</strong>) and AI tools (<strong>RAG, Embeddings, Machine Learning</strong>).</>
+                  ) : (
+                    <>Mon expertise s’étend de la conception d’applications web dynamiques (<strong>React, Node.js, Express, Laravel, PHP</strong>) au développement de systèmes IoT intelligents (<strong>ESP32, Arduino, MQTT, capteurs embarqués</strong>) et à l’intégration d’outils d’IA (<strong>RAG, Embeddings, Machine Learning</strong>).</>
+                  )}
                 </p>
                 <p>
-                  Rigoureuse, curieuse et orientée résultats, j’accorde une importance majeure à l’ergonomie
-                  des interfaces, à la propreté du code et à l’efficacité des systèmes que je développe.
+                  {language === 'en'
+                    ? 'Rigorous, curious and results-oriented, I place great importance on interface ergonomics, clean code and the efficiency of the systems I develop.'
+                    : 'Rigoureuse, curieuse et orientée résultats, j’accorde une importance majeure à l’ergonomie des interfaces, à la propreté du code et à l’efficacité des systèmes que je développe.'}
                 </p>
 
                 <div className="about-info">
                   <div className="info-item">
                     <MapPin size={18} />
-                    <span>Tunis, Tunisie</span>
+                    <span>{t('Tunis, Tunisie')}</span>
                   </div>
                   <div className="info-item">
                     <GraduationCap size={18} />
-                    <span>Master professionnel en développement des services IoT</span>
+                    <span>{t('Master professionnel en développement des services IoT')}</span>
                   </div>
                 </div>
 
                 <a className="btn btn-primary" download href={`${baseUrl}EyaNemer CV.pdf`}>
                   <Download size={18} />
-                  Télécharger mon CV
+                  {t('Télécharger mon CV')}
                 </a>
               </div>
             </div>
@@ -1106,8 +1398,8 @@ function App() {
         <section className="skills section" id="skills">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">02 // Compétences</span>
-              <h2 className="section-title">Stack technique et savoir-faire</h2>
+              <span className="section-tag">{t('02 // Compétences')}</span>
+              <h2 className="section-title">{t('Stack technique et savoir-faire')}</h2>
             </div>
 
             <div className="skills-grid">
@@ -1120,7 +1412,7 @@ function App() {
                       <div className={`skill-icon tone-${group.tone}`}>
                         <Icon size={22} />
                       </div>
-                      <h3>{group.title}</h3>
+                      <h3>{t(group.title)}</h3>
                     </div>
                     <div className="skill-tags">
                       {group.skills.map((skill) => (
@@ -1140,10 +1432,10 @@ function App() {
         <section className="experience section" id="experience">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">03 // Expériences</span>
-              <h2 className="section-title">Parcours professionnel et stages</h2>
+              <span className="section-tag">{t('03 // Expériences')}</span>
+              <h2 className="section-title">{t('Parcours professionnel et stages')}</h2>
               <p className="section-sub">
-                Quatre stages en développement Full Stack, en systèmes IoT connectés et en conception d’applications web.
+                {t('Quatre stages en développement Full Stack, en systèmes IoT connectés et en conception d’applications web.')}
               </p>
             </div>
 
@@ -1157,8 +1449,8 @@ function App() {
                     <div className="card-header">
                       <div>
                         <div className="card-title-wrap">
-                          <h3 className="card-title">{experience.title}</h3>
-                          <span className="badge-experience">{experience.badge}</span>
+                          <h3 className="card-title">{t(experience.title)}</h3>
+                          <span className="badge-experience">{t(experience.badge)}</span>
                         </div>
                         <span className="card-company">
                           <BriefcaseBusiness size={16} />
@@ -1168,18 +1460,18 @@ function App() {
                       <span className="card-date">{experience.period}</span>
                     </div>
 
-                    <p className="card-description">{experience.description}</p>
+                    <p className="card-description">{t(experience.description)}</p>
 
                     <div className="card-project">
                       <Rocket size={17} />
-                      <strong>Projet réalisé :</strong> {experience.project}
+                      <strong>{t('Projet réalisé :')}</strong> {t(experience.project)}
                     </div>
 
                     <ul className="card-tasks">
                       {experience.tasks.map((task) => (
                         <li key={task}>
                           <CheckCircle2 className="task-bullet" size={15} />
-                          <span>{task}</span>
+                          <span>{t(task)}</span>
                         </li>
                       ))}
                     </ul>
@@ -1194,7 +1486,8 @@ function App() {
                       <StageMediaSlider
                         images={experience.images}
                         onOpenLightbox={openLightbox}
-                        title={`${experience.company} - ${experience.project}`}
+                        t={t}
+                        title={`${experience.company} - ${t(experience.project)}`}
                       />
                     )}
                   </div>
@@ -1208,10 +1501,10 @@ function App() {
         <section className="projects section" id="projects">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">04 // Projets</span>
-              <h2 className="section-title">Projets réalisés</h2>
+              <span className="section-tag">{t('04 // Projets')}</span>
+              <h2 className="section-title">{t('Projets réalisés')}</h2>
               <p className="section-sub">
-                Systèmes IoT connectés, plateformes web Full Stack et solutions d’intelligence artificielle réalisés au cours de mon parcours.
+                {t('Systèmes IoT connectés, plateformes web Full Stack et solutions d’intelligence artificielle réalisés au cours de mon parcours.')}
               </p>
             </div>
 
@@ -1222,6 +1515,7 @@ function App() {
                   key={project.title}
                   onOpenLightbox={openLightbox}
                   project={project}
+                  t={t}
                 />
               ))}
             </div>
@@ -1232,8 +1526,8 @@ function App() {
         <section className="education section" id="education">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">05 // Formations</span>
-              <h2 className="section-title">Parcours académique</h2>
+              <span className="section-tag">{t('05 // Formations')}</span>
+              <h2 className="section-title">{t('Parcours académique')}</h2>
             </div>
 
             <div className="edu-grid">
@@ -1248,15 +1542,15 @@ function App() {
                     <div className="edu-body">
                       <div className="edu-header-row">
                         <span className={`edu-badge ${item.status === 'En cours' ? 'in-progress' : ''}`}>
-                          {item.status}
+                          {t(item.status)}
                         </span>
                         <span className="edu-period">{item.period}</span>
                       </div>
-                      <h3>{item.title}</h3>
-                      <p className="edu-school">{item.school}</p>
+                      <h3>{t(item.title)}</h3>
+                      <p className="edu-school">{t(item.school)}</p>
                       <p className="edu-location">
                         <MapPin size={15} />
-                        <span>{item.location}</span>
+                        <span>{t(item.location)}</span>
                       </p>
                     </div>
                   </article>
@@ -1270,10 +1564,10 @@ function App() {
         <section className="contact section" id="contact">
           <div className="container">
             <div className="section-header reveal">
-              <span className="section-tag">06 // Contact</span>
-              <h2 className="section-title">Contactez-moi</h2>
+              <span className="section-tag">{t('06 // Contact')}</span>
+              <h2 className="section-title">{t('Contactez-moi')}</h2>
               <p className="section-sub">
-                Je recherche des opportunités en développement Full Stack, en IoT et dans les projets numériques. N’hésitez pas à me contacter.
+                {t('Je recherche des opportunités en développement Full Stack, en IoT et dans les projets numériques. N’hésitez pas à me contacter.')}
               </p>
             </div>
 
@@ -1307,8 +1601,8 @@ function App() {
                     <MapPin size={21} />
                   </div>
                   <div className="contact-info">
-                    <span className="contact-label">Localisation</span>
-                    <span className="contact-value">Tunis, Tunisie</span>
+                    <span className="contact-label">{t('Localisation')}</span>
+                    <span className="contact-value">{t('Tunis, Tunisie')}</span>
                   </div>
                 </div>
               </div>
@@ -1318,9 +1612,11 @@ function App() {
                   <div className="form-success-banner">
                     <CheckCircle2 size={24} />
                     <div>
-                      <h4>Message envoyé avec succès !</h4>
+                      <h4>{t('Message envoyé avec succès !')}</h4>
                       <p>
-                        Merci {submittedName}, votre message a bien été transmis. Eya Nemer vous répondra directement sur l'adresse email renseignée.
+                        {language === 'en'
+                          ? `Thank you ${submittedName}, your message has been sent. Eya Nemer will reply directly to the email address provided.`
+                          : `Merci ${submittedName}, votre message a bien été transmis. Eya Nemer vous répondra directement sur l'adresse email renseignée.`}
                       </p>
                     </div>
                   </div>
@@ -1328,47 +1624,47 @@ function App() {
 
                 <form className="contact-form" onSubmit={submitContactForm}>
                   <div className="form-group">
-                    <label htmlFor="name">Nom complet</label>
+                    <label htmlFor="name">{t('Nom complet')}</label>
                     <input
                       id="name"
                       name="name"
                       onChange={updateFormField}
-                      placeholder="Votre nom et prénom"
+                      placeholder={t('Votre nom et prénom')}
                       required
                       type="text"
                       value={formData.name}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="email">Adresse Email</label>
+                    <label htmlFor="email">{t('Adresse Email')}</label>
                     <input
                       id="email"
                       name="email"
                       onChange={updateFormField}
-                      placeholder="votre.email@domaine.com"
+                      placeholder={t('votre.email@domaine.com')}
                       required
                       type="email"
                       value={formData.email}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="subject">Sujet du message</label>
+                    <label htmlFor="subject">{t('Sujet du message')}</label>
                     <input
                       id="subject"
                       name="subject"
                       onChange={updateFormField}
-                      placeholder="Proposition d’emploi, stage ou projet"
+                      placeholder={t('Proposition d’emploi, stage ou projet')}
                       type="text"
                       value={formData.subject}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="message">Votre Message</label>
+                    <label htmlFor="message">{t('Votre Message')}</label>
                     <textarea
                       id="message"
                       name="message"
                       onChange={updateFormField}
-                      placeholder="Décrivez votre projet ou votre besoin..."
+                      placeholder={t('Décrivez votre projet ou votre besoin...')}
                       required
                       rows="5"
                       value={formData.message}
@@ -1382,17 +1678,17 @@ function App() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="spinning" size={18} />
-                        Envoi en cours...
+                        {t('Envoi en cours...')}
                       </>
                     ) : formSubmitted ? (
                       <>
                         <CheckCircle2 size={18} />
-                        Message Envoyé !
+                        {t('Message Envoyé !')}
                       </>
                     ) : (
                       <>
                         <Send size={18} />
-                        Envoyer le message
+                        {t('Envoyer le message')}
                       </>
                     )}
                   </button>
@@ -1410,7 +1706,7 @@ function App() {
               Eya Nemer
             </a>
             <p className="footer-copy">
-              Portfolio conçu et développé par <strong>EYA NEMER</strong> @2026
+              {t('Portfolio conçu et développé par')} <strong>EYA NEMER</strong> @2026
             </p>
             <div className="footer-socials">
               <a
@@ -1439,12 +1735,12 @@ function App() {
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
-          aria-label="Aperçu agrandi du projet"
+          aria-label={t('Aperçu agrandi du projet')}
         >
           <div className="lightbox-container" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-header">
               <div className="lightbox-title-box">
-                <h3 className="lightbox-title">{lightbox.title}</h3>
+                <h3 className="lightbox-title">{t(lightbox.title)}</h3>
                 {lightbox.images.length > 1 && (
                   <span className="lightbox-counter">
                     {lightbox.currentIndex + 1} / {lightbox.images.length}
@@ -1455,7 +1751,7 @@ function App() {
                 className="lightbox-close-btn"
                 onClick={closeLightbox}
                 type="button"
-                aria-label="Fermer"
+                aria-label={t('Fermer')}
               >
                 <X size={20} />
               </button>
@@ -1467,7 +1763,7 @@ function App() {
                   className="lightbox-nav-btn prev"
                   onClick={prevLightboxImage}
                   type="button"
-                  aria-label="Image précédente"
+                  aria-label={t('Image précédente')}
                 >
                   <ChevronLeft size={24} />
                 </button>
@@ -1476,7 +1772,7 @@ function App() {
               <div className="lightbox-image-wrap">
                 <img
                   src={lightbox.images[lightbox.currentIndex]?.src}
-                  alt={lightbox.images[lightbox.currentIndex]?.caption || lightbox.title}
+                  alt={t(lightbox.images[lightbox.currentIndex]?.caption) || t(lightbox.title)}
                   className="lightbox-main-img"
                 />
               </div>
@@ -1486,7 +1782,7 @@ function App() {
                   className="lightbox-nav-btn next"
                   onClick={nextLightboxImage}
                   type="button"
-                  aria-label="Image suivante"
+                  aria-label={t('Image suivante')}
                 >
                   <ChevronRight size={24} />
                 </button>
@@ -1495,7 +1791,7 @@ function App() {
 
             <div className="lightbox-footer">
               <p className="lightbox-caption">
-                {lightbox.images[lightbox.currentIndex]?.caption}
+                {t(lightbox.images[lightbox.currentIndex]?.caption)}
               </p>
 
               {lightbox.images.length > 1 && (
@@ -1519,7 +1815,7 @@ function App() {
       )}
 
       <button
-        aria-label="Retour en haut"
+        aria-label={t('Retour en haut')}
         className={`back-to-top ${showBackToTop ? 'visible' : ''}`}
         onClick={() => scrollToSection('hero')}
         type="button"

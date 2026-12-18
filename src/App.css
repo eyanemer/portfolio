@@ -125,6 +125,31 @@ body {
   gap: 6px;
 }
 
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin-left: 6px;
+  padding: 0 10px;
+  color: #8da8c9;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 850;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.language-toggle span.active {
+  color: #fff;
+}
+
+.language-separator {
+  color: #516a89;
+}
+
 .nav-links button,
 .nav-cta {
   min-height: 40px;
@@ -2119,6 +2144,12 @@ body {
     padding: 12px;
   }
 
+  .language-toggle {
+    flex: 0 0 auto;
+    margin-left: 0;
+    padding: 0 7px;
+  }
+
   .nav-container {
     min-height: 60px;
     gap: 10px;
@@ -3736,6 +3767,128 @@ body {
 
 .pro-card-desc {
   min-height: calc(1.6em * 4);
+}
+
+.portfolio-intro-screen {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 32px 20px;
+  overflow: hidden;
+  position: relative;
+  color: #edf7ff;
+  text-align: center;
+  transition: opacity 400ms ease, transform 400ms ease;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(26, 216, 255, 0.18), transparent 22rem),
+    radial-gradient(circle at 12% 20%, rgba(65, 148, 255, 0.14), transparent 18rem),
+    linear-gradient(135deg, #050b18 0%, #081426 52%, #06101f 100%);
+}
+
+.portfolio-intro-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(119, 206, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(119, 206, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, #000 10%, transparent 72%);
+  pointer-events: none;
+}
+
+.portfolio-intro-screen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -30%;
+  width: 160%;
+  height: 140%;
+  background: linear-gradient(115deg, transparent 35%, rgba(119, 220, 255, 0.055) 50%, transparent 65%);
+  animation: portfolio-intro-sheen 1.8s ease-out both;
+  pointer-events: none;
+}
+
+.portfolio-intro-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.portfolio-intro-content {
+  width: min(720px, 100%);
+  position: relative;
+  z-index: 1;
+  animation: portfolio-intro-arrive 650ms ease-out both;
+}
+
+.portfolio-intro-mark {
+  display: inline-grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  color: #8fe9ff;
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 900;
+  background: rgba(26, 216, 255, 0.08);
+  border: 1px solid rgba(129, 226, 255, 0.34);
+  border-radius: 16px;
+  box-shadow: 0 0 36px rgba(26, 216, 255, 0.16);
+}
+
+.portfolio-intro-kicker {
+  margin: 22px 0 14px;
+  color: #74ddff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.portfolio-intro-content h1 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(2.35rem, 6vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 20%, #bedcff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.portfolio-intro-description {
+  max-width: 620px;
+  margin: 22px auto 0;
+  color: #b9cce2;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+@keyframes portfolio-intro-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolio-intro-sheen {
+  from {
+    transform: translateX(-18%);
+  }
+
+  to {
+    transform: translateX(18%);
+  }
 }
 
 .reveal {
